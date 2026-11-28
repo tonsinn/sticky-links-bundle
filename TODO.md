@@ -4,9 +4,8 @@ Erledigte Punkte stehen im Archiv am Ende von CHANGELOG.md.
 
 ## Offen
 
-1. **Release v1.0.1 (a11y-Fix) auf Freigabe von Mathias:** Code ist committet. Vorher in W246 prüfen (optional).
-   Dann: `git push origin main && git tag -a v1.0.1 -m "v1.0.1" && git push origin v1.0.1` (Packagist zieht per
-   Hook nach), danach W246 per Composer auf 1.0.1 heben und Messung wiederholen (`link-name`).
+1. **W246 auf v1.0.1 heben (a11y-Fix, am 2026-11-28 veröffentlicht):**
+   Per Composer auf 1.0.1 aktualisieren und Messung wiederholen (`link-name`).
 
 2. **Metadaten-PR abwarten:** https://github.com/contao/package-metadata/pull/865 (Titel, Beschreibung, Logo für
    den Contao Manager). Stand 2026-11-13: offen, Lint grün, wartet auf Review. Nach dem Merge erscheint das Bundle

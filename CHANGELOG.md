@@ -1,6 +1,6 @@
 # CHANGELOG
 
-### v1.0.1 (in Vorbereitung, noch nicht veröffentlicht)
+### v1.0.1 (28.11.2026)
 
 #### Behoben
 - Barrierefreiheit: Symbole ohne Text hatten keinen zugänglichen Namen (axe/Lighthouse `link-name`). Ist kein Text
@@ -101,7 +101,7 @@
   Elemente mit Text (z. B. „Zu den Inhalten“) keinen. CSS unverändert. Testdaten danach zurückgesetzt.
 - Leiste (`sticky_links.html.twig`): Liste mit `role="list"` und `aria-label` (Überschrift oder „Schnellzugriff“),
   Symbole `role="listitem"`; keine Änderung nötig. Frontend-Modul hat kein eigenes Markup außer dem Core-Wrapper.
-- Nicht getaggt, nicht gepusht.
+- Auf Wunsch von Mathias als v1.0.1 getaggt und gepusht.
 
 ## Aktueller Stand (2026-11-13, Teil 8)
 
