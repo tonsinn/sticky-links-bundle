@@ -41,15 +41,12 @@ Vor dem Anlegen neuer Dateien erst dort nachsehen und die Konvention übernehmen
   Auf dem KeyHelp-Server PHP immer über `keyhelp-php85` aufrufen (siehe `img-navi/HINWEISE.md`).
 
 ## Letzter Stand
-Stand 2026-11-13: **v1.0.0 ist auf GitHub und Packagist veröffentlicht** (Repo `tonsinn/sticky-links-bundle`
-öffentlich, Packagist-Hook aktiv, CI grün). Getestet in Contao 5.7.13 (`~/contao57`) und 6.0.6 (`~/contao60`);
-W246 läuft mit 1.0.0 von Packagist.
-Metadaten-PR `contao/package-metadata#865` ist offen (Lint grün, wartet auf Review).
+Stand 2026-11-28: **v1.0.1 ist veröffentlicht** (GitHub, Packagist; a11y-Fix: abgeleiteter `aria-label` für Symbole
+ohne Text). W246 läuft mit 1.0.1; `link-name` dort per axe-core bestätigt (0 Verstöße). Getestet in Contao 5.7.13
+und 6.0.6. Metadaten-PR `contao/package-metadata#865` ist offen (wartet auf Review).
 Nächster Schritt: Merge des PR abwarten und den Eintrag im Contao Manager prüfen; danach Test mit echter
-RockSolid-Schrift aus Tao/Oneo (bisher nur Test-Schrift).
-Stand 2026-11-28: **Patch v1.0.1 veröffentlicht (Tag v1.0.1)** (zugänglicher Name für Symbole ohne
-Text, `aria-label`; CHANGELOG Teil 9). W246 auf 1.0.1 heben (TODO 1).
-Details: siehe CHANGELOG.md, Teil 8 und 9.
+RockSolid-Schrift aus Tao/Oneo.
+Details: siehe CHANGELOG.md, Teil 9 und 10.
 
 ## Release
 ```bash

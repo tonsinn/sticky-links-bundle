@@ -146,6 +146,24 @@ KeyHelp-Server, Hover mit echtem Mauszeiger (im Headless-Browser nur mit übersc
 - Vorab-Test in W246 über ZIP-Upload mit Version 0.9.0, damit sie nicht mit der späteren 1.0.0 kollidiert.
 - Metadaten mit dem Logo von Mathias, Hintergrund transparent gemacht (dunkles Manager-Design).
 
+## Aktueller Stand (2026-11-28, Teil 10)
+
+Barrierefreiheits-Fix und Release: Eine Seitenqualitäts-Messung (Projekt Hosting) fand auf W246 einen Link ohne
+zugänglichen Namen (`link-name`, `tel:`-Symbol ohne Text). Das Bundle leitet jetzt bei leerem Text einen `aria-label`
+ab (Details Teil 9). Als **v1.0.1** getaggt und gepusht, auf Packagist gelistet; Mathias hat W246 im Contao Manager
+auf 1.0.1 aktualisiert. Verifiziert: lokal in `~/contao60` (tel:, mailto:, https, Panel; Element mit Text ohne
+`aria-label`), CI-Schritte lokal (php -l, XLIFF, composer validate) und live auf W246 per axe-core 4.10.2
+(`link-name`/`button-name`: 0 Verstöße, Startseite). Nicht geprüft: weitere Seiten, voller Lighthouse-Lauf.
+
+### Geänderte/erstellte Dateien — Session 2026-11-28 (Teil 10)
+- `src/Controller/ContentElement/StickyLinksItemController.php` — `deriveName()`, Variable `accessible_name`
+- `contao/templates/content_element/sticky_links_item.html.twig` — `aria-label` an Link/Button, Panel-Region-Fallback
+- `contao/languages/{de,en}/default.xlf`, `tl_content.xlf` — neue Texte, kürzerer Hilfetext am Feld `text`
+- `CHANGELOG.md`, `CLAUDE.md`, `TODO.md`, `HINWEISE.md` — Doku; Tag `v1.0.1`
+
+### Entscheidung — Teil 10
+- `aria-label` nur bei leerem Text, damit nichts doppelt vorgelesen wird; kein Textzwang im Backend.
+
 ## Archiv (erledigte TODO-Punkte)
 
 - Anforderungen geklärt, Paket-Identität bestätigt, Bundle-Gerüst angelegt (2026-11-13).
