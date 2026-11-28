@@ -47,7 +47,9 @@ W246 läuft mit 1.0.0 von Packagist.
 Metadaten-PR `contao/package-metadata#865` ist offen (Lint grün, wartet auf Review).
 Nächster Schritt: Merge des PR abwarten und den Eintrag im Contao Manager prüfen; danach Test mit echter
 RockSolid-Schrift aus Tao/Oneo (bisher nur Test-Schrift).
-Details: siehe CHANGELOG.md, Teil 8.
+Stand 2026-11-28: **Patch v1.0.1 lokal committet, noch nicht getaggt/gepusht** (zugänglicher Name für Symbole ohne
+Text, `aria-label`; CHANGELOG Teil 9). Release erst nach Freigabe durch Mathias (Befehle: TODO 1).
+Details: siehe CHANGELOG.md, Teil 8 und 9.
 
 ## Release
 ```bash

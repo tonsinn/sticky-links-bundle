@@ -123,8 +123,8 @@
         <target>Text</target>
       </trans-unit>
       <trans-unit id="tl_content.stickyLinksText.1">
-        <source>Link: slide-out text. Panel: title. Also the name for screen readers.</source>
-        <target>Link: herausfahrender Text. Panel: Titel. Zugleich Name für Screenreader.</target>
+        <source>Slide-out text/panel title and accessible name. Empty: derived.</source>
+        <target>Ausfahrtext/Panel-Titel, zugleich Name für Screenreader. Leer: abgeleitet.</target>
       </trans-unit>
       <trans-unit id="tl_content.stickyLinksType.0">
         <source>Behaviour</source>

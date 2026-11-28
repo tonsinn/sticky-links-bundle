@@ -17,6 +17,15 @@
       <trans-unit id="MSC.stickyLinksLabel">
         <source>Quick access</source>
       </trans-unit>
+      <trans-unit id="MSC.stickyLinksCall">
+        <source>Call: %s</source>
+      </trans-unit>
+      <trans-unit id="MSC.stickyLinksMail">
+        <source>E-mail to %s</source>
+      </trans-unit>
+      <trans-unit id="MSC.stickyLinksPanel">
+        <source>Show more information</source>
+      </trans-unit>
       <trans-unit id="MSC.stickyLinksClose">
         <source>Close</source>
       </trans-unit>

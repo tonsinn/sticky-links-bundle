@@ -6,6 +6,7 @@
     Kontext aus dem StickyLinksItemController:
         @var string item_type    "link" oder "panel"
         @var string text         Text des Symbols (Label bzw. Panel-Titel, zugleich zugänglicher Name)
+        @var string accessible_name  abgeleiteter Name (aria-label), nur wenn text leer ist, sonst leer
         @var string color        Symbolfarbe, leer = Farbe der Leiste
         @var string background   Hintergrundfarbe, leer = Farbe der Leiste
         @var string icon_svg     Inline-SVG (Font Awesome), leer bei RockSolid-Icon
@@ -44,6 +45,7 @@
                 .set('type', 'button')
                 .set('aria-expanded', 'false')
                 .set('aria-controls', panel_id)
+                .set('aria-label', accessible_name, accessible_name != '')
                 .mergeWith(trigger_attributes|default)
             %}
             <button{{ trigger_attributes }}>
@@ -54,7 +56,7 @@
                 .addClass('stickylinks__panel')
                 .set('id', panel_id)
                 .set('role', 'region')
-                .set('aria-label', text)
+                .set('aria-label', text|default(accessible_name))
                 .mergeWith(panel_attributes|default)
             %}
             <div{{ panel_attributes }}>
@@ -77,6 +79,7 @@
     {% elseif href %}
         {% set trigger_attributes = attrs(link_attributes)
             .addClass('stickylinks__trigger')
+            .set('aria-label', accessible_name, accessible_name != '')
             .mergeWith(trigger_attributes|default)
         %}
         <a{{ trigger_attributes }}>

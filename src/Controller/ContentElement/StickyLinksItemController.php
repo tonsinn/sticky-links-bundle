@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Tonsinn\StickyLinksBundle\Controller\ContentElement;
 
+use Contao\ArticleModel;
 use Contao\ContentModel;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
@@ -22,6 +23,7 @@ use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\Validator;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Tonsinn\StickyLinksBundle\Icon\FontAwesomeIconProvider;
 use Tonsinn\StickyLinksBundle\Icon\RockSolidIconProvider;
 
@@ -60,6 +62,7 @@ class StickyLinksItemController extends AbstractContentElementController
         private readonly ScopeMatcher $scopeMatcher,
         private readonly FontAwesomeIconProvider $fontAwesome,
         private readonly RockSolidIconProvider $rockSolid,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -103,6 +106,11 @@ class StickyLinksItemController extends AbstractContentElementController
             $panel = $this->renderArticle($articleId);
         }
 
+        $text = trim((string) $model->stickyLinksText);
+
+        // Without a text the trigger would have no accessible name (WCAG 4.1.2)
+        $template->set('accessible_name', '' !== $text ? '' : $this->deriveName($itemType, $href, $articleId));
+
         $template->set('href', $href);
         $template->set('link_attributes', $linkAttributes);
         $template->set('article_id', $articleId);
@@ -110,6 +118,45 @@ class StickyLinksItemController extends AbstractContentElementController
         $template->set('panel_id', 'stickylinks-panel-'.(int) $model->id);
 
         return $template->getResponse();
+    }
+
+    /**
+     * Derives an accessible name for an icon that has no text: phone number,
+     * e-mail address, host or URL for links, the article title for panels.
+     */
+    private function deriveName(string $itemType, string $href, int $articleId): string
+    {
+        if (self::TYPE_PANEL === $itemType) {
+            $title = $articleId > 0 ? trim((string) ArticleModel::findById($articleId)?->title) : '';
+
+            return '' !== $title ? $title : $this->trans('MSC.stickyLinksPanel');
+        }
+
+        $href = trim(html_entity_decode($href, ENT_QUOTES | ENT_HTML5));
+
+        if ('' === $href) {
+            return '';
+        }
+
+        if (1 === preg_match('/^tel:(.+)$/i', $href, $match)) {
+            return $this->trans('MSC.stickyLinksCall', [rawurldecode($match[1])]);
+        }
+
+        if (1 === preg_match('/^mailto:([^?]+)/i', $href, $match)) {
+            return $this->trans('MSC.stickyLinksMail', [rawurldecode($match[1])]);
+        }
+
+        $host = parse_url($href, PHP_URL_HOST);
+
+        return \is_string($host) && '' !== $host ? $host : $href;
+    }
+
+    /**
+     * @param list<string> $parameters
+     */
+    private function trans(string $key, array $parameters = []): string
+    {
+        return $this->translator->trans($key, $parameters, 'contao_default');
     }
 
     private function addIcon(FragmentTemplate $template, ContentModel $model): void

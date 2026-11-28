@@ -1,5 +1,16 @@
 # CHANGELOG
 
+### v1.0.1 (in Vorbereitung, noch nicht veröffentlicht)
+
+#### Behoben
+- Barrierefreiheit: Symbole ohne Text hatten keinen zugänglichen Namen (axe/Lighthouse `link-name`). Ist kein Text
+  gesetzt, bekommt der Link bzw. Panel-Button einen abgeleiteten `aria-label` (Telefonnummer, E-Mail-Adresse,
+  Host/URL, Artikeltitel); die Panel-Region nutzt ihn ebenfalls. Mit Text bleibt alles unverändert, optisch ändert
+  sich nichts.
+
+#### Geändert
+- Hilfetext am Feld „Text“ weist darauf hin, dass es zugleich der zugängliche Name ist.
+
 ### v1.0.0 (13.11.2026)
 
 #### Neu
@@ -77,6 +88,20 @@
 - PR https://github.com/contao/package-metadata/pull/865 geöffnet: `de.yml`, `en.yml`, `logo.svg`, „Tao“ und „Oneo“
   in `linter/allowlists/default.txt`. Linter vorab lokal im Docker-Container (`php:8.3-cli` + aspell) geprüft.
   Die Rechtschreibprüfung lehnt Komposita wie „Symbolleiste“ oder „Kontaktformular“ ab — Beschreibung umformuliert.
+
+## 2026-11-28 — Teil 9: Zugänglicher Name für Symbole ohne Text (v1.0.1 vorbereitet)
+
+- Auslöser: Seitenqualitäts-Messung (Projekt Hosting) fand auf W246 `<a class="stickylinks__trigger" href="tel:…">`
+  ohne Namen (`link-name`). Ursache: Name kam allein aus `text`.
+- `StickyLinksItemController::deriveName()` setzt `accessible_name` (nur wenn `text` leer): `tel:` → „Anrufen: …“,
+  `mailto:` → „E-Mail an …“, sonst Host bzw. URL; Panel → Artikeltitel, sonst „Weitere Informationen anzeigen“.
+  Texte in `contao/languages/{de,en}/default.xlf` (`MSC.stickyLinksCall|Mail|Panel`). Template setzt `aria-label`
+  an `<a>`/`<button>` und als Fallback an der Panel-Region.
+- Geprüft in `~/contao60` (Contao 6.0.6): tel:, mailto:, https:// und Panel ohne Text tragen den `aria-label`,
+  Elemente mit Text (z. B. „Zu den Inhalten“) keinen. CSS unverändert. Testdaten danach zurückgesetzt.
+- Leiste (`sticky_links.html.twig`): Liste mit `role="list"` und `aria-label` (Überschrift oder „Schnellzugriff“),
+  Symbole `role="listitem"`; keine Änderung nötig. Frontend-Modul hat kein eigenes Markup außer dem Core-Wrapper.
+- Nicht getaggt, nicht gepusht.
 
 ## Aktueller Stand (2026-11-13, Teil 8)
 

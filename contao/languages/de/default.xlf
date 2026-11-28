@@ -22,6 +22,18 @@
         <source>Quick access</source>
         <target>Schnellzugriff</target>
       </trans-unit>
+      <trans-unit id="MSC.stickyLinksCall">
+        <source>Call: %s</source>
+        <target>Anrufen: %s</target>
+      </trans-unit>
+      <trans-unit id="MSC.stickyLinksMail">
+        <source>E-mail to %s</source>
+        <target>E-Mail an %s</target>
+      </trans-unit>
+      <trans-unit id="MSC.stickyLinksPanel">
+        <source>Show more information</source>
+        <target>Weitere Informationen anzeigen</target>
+      </trans-unit>
       <trans-unit id="MSC.stickyLinksClose">
         <source>Close</source>
         <target>Schließen</target>
