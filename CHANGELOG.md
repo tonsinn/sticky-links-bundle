@@ -156,5 +156,5 @@ KeyHelp-Server, Hover mit echtem Mauszeiger (im Headless-Browser nur mit übersc
 - ~~Packagist-Eintrag, W246 auf 1.0.0 von Packagist umstellen~~ erledigt (Teil 8)
 - ~~Metadaten-PR in `contao/package-metadata` öffnen~~ erledigt (Teil 8, PR #865 — Merge steht aus)
 - ~~Überflüssige Dateien in `public/` löschen~~ erledigt (Teil 8)
-- ~~W246 auf v1.0.1 heben~~ erledigt (2026-11-28, von Mathias im Contao Manager; `link-name`-Messung steht aus)
+- ~~W246 auf v1.0.1 heben~~ erledigt (2026-11-28, von Mathias im Contao Manager; `link-name` per axe-core 4.10.2 auf der Startseite bestätigt: 0 Verstöße, 33 bestanden)
 - v1.0.1 (a11y-Fix) auf GitHub und Packagist veröffentlicht (2026-11-28).
